@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Image Editor Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-layout">
+
+    
+    <header class="top-bar">
+      <div class="title-group">
+        <h2>Image Editor Pro</h2>
+      </div>
+      <div class="btns">
+        <div class="rainbow-wrap">
+          <label for="image-input" class="rainbow-inner" style="cursor: pointer;">
+            <i class="ri-upload-cloud-line"></i>
+            <span>Open Image...</span>
+            <input type="file" id="image-input" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="rainbow-wrap">
+          <button class="rainbow-inner" id="undo-btn" title="Undo" disabled style="padding: 10px 14px;">
+            <i class="ri-arrow-go-back-line"></i>
+          </button>
+        </div>
+        <div class="rainbow-wrap">
+          <button class="rainbow-inner" id="redo-btn" title="Redo" disabled style="padding: 10px 14px;">
+            <i class="ri-arrow-go-forward-line"></i>
+          </button>
+        </div>
+        <div class="rainbow-wrap">
+          <button class="rainbow-inner" id="rest-btn">
+            <i class="ri-loop-left-line"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+        
+        <div class="divider"></div>
+        <div class="rainbow-wrap">
+          <button class="rainbow-inner" id="download-btn">
+            <i class="ri-download-2-line"></i>
+            <span>Download</span>
+          </button>
+        </div>
+        
+        <div class="divider"></div>
+        <button class="btn btn-icon" id="theme-toggle" title="Toggle theme">
+          <i class="ri-sun-line"></i>
+        </button>
+      </div>
+    </header>
+
+    
+    <section class="workspace">
+
+      
+      <div class="canvas-wrapper">
+        <label class="placeholder" for="image-input" style="cursor: pointer;">
+          <i class="ri-image-add-line"></i>
+          <p>Tap here to upload an image</p>
+        </label>
+        <div class="canvas-container">
+          <canvas id="image-canvas" style="cursor: pointer;" title="Click to upload another image"></canvas>
+        </div>
+      </div>
+
+      
+      <aside class="sidebar">
+
+        
+        <div class="sidebar-section transform-controls">
+          <h2>Transform</h2>
+          <div class="transform-grid">
+            <button class="btn btn-icon btn-transform" id="rotate-left" title="Rotate Left">
+              <i class="ri-anticlockwise-2-line"></i>
+            </button>
+            <button class="btn btn-icon btn-transform" id="rotate-right" title="Rotate Right">
+              <i class="ri-clockwise-2-line"></i>
+            </button>
+            <button class="btn btn-icon btn-transform" id="flip-x" title="Flip Horizontal">
+              <i class="ri-split-cells-horizontal"></i>
+            </button>
+            <button class="btn btn-icon btn-transform" id="flip-y" title="Flip Vertical">
+              <i class="ri-split-cells-vertical"></i>
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="sidebar-section right-filters">
+          <h2>Adjustments</h2>
+          <div class="filters"></div>
+        </div>
+      </aside>
+
+    </section>
+
+    
+    <footer class="aesthetic-filters-bar">
+      <div class="aesthetic-filters-label">
+        <i class="ri-magic-line"></i> Filters:
+      </div>
+      <div class="aesthetic-filters-scroll-area">
+        <div class="filter-radio-group"></div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  (function(){
+
+    const html = document.documentElement;
+    const btn  = document.getElementById('theme-toggle');
+    const icon = btn.querySelector('i');
+    const KEY  = 'ie-theme-pro';
+
+    function apply(t){
+      html.setAttribute('data-theme', t);
+      icon.className = t === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
+      localStorage.setItem(KEY, t);
+    }
+    
+    apply('dark');
+    
+    btn.addEventListener('click', () =>
+      apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')
+    );
+
+    
+    const filtersDiv = document.querySelector('.filters');
+    function wire(div){
+      if(div._w) return; div._w = true;
+      const input = div.querySelector('input[type=range]');
+      const p     = div.querySelector('p');
+      if(!input || !p) return;
+
+      const row = document.createElement('div');
+      row.className = 'filter-label-row';
+
+      const valInput = document.createElement('input');
+      valInput.type = 'text';
+      valInput.className = 'filter-val-input';
+      valInput.readOnly = true;
+
+      row.appendChild(p.cloneNode(true));
+      row.appendChild(valInput);
+      div.insertBefore(row, p);
+      p.remove();
+
+      function sync(){
+        const pct = ((input.value - input.min)/(input.max - input.min))*100;
+        input.style.setProperty('--fp', pct+'%');
+        valInput.value = input.value;
+      }
+      sync();
+      input.addEventListener('input', sync);
+    }
+
+    new MutationObserver(()=>
+      filtersDiv.querySelectorAll('.filter').forEach(wire)
+    ).observe(filtersDiv,{childList:true,subtree:true});
+    filtersDiv.querySelectorAll('.filter').forEach(wire);
+
+    
+  })();
+  </script>
+</body>
+</html>

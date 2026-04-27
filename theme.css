@@ -1,0 +1,84 @@
+:root {
+
+  --bg-main:       #141518; 
+  --bg-section:    #1d1e22; 
+  --bg-card:       #27282c; 
+  --bg-card-hover: #35363b;
+
+  --border:        rgba(255, 255, 255, 0.04);
+  --border-med:    rgba(255, 255, 255, 0.08);
+
+  --text-1:        #ffffff; 
+  --text-2:        #8a8c95; 
+  --text-3:        #62646c;
+
+  
+  --accent:        #4c6fff; 
+  --accent-hover:  #3a55cf;
+  --accent-mute:   rgba(76, 111, 255, 0.15);
+
+  --accent-alt:    #ccff00; 
+  --accent-alt-mute: rgba(204, 255, 0, 0.15);
+
+  --danger:        #ff4c4c; 
+  --danger-mute:   rgba(255, 76, 76, 0.15);
+  --success:       #ccff00; 
+  --success-mute:  rgba(204, 255, 0, 0.15);
+
+  
+  --slider-track:  var(--bg-card);
+  --slider-fill:   var(--accent-alt);
+  --thumb-bg:      #ffffff;
+  --thumb-border:  var(--accent-alt);
+
+  
+  --shadow-sm:     none;
+  --shadow-md:     0 8px 16px rgba(0, 0, 0, 0.2);
+  --shadow-accent: none;
+
+  
+  --radius-s:      10px;
+  --radius-m:      14px;
+  --radius-l:      24px;
+
+  --button-glow-bg: linear-gradient(#ffffff, #ffffff);
+
+  --font:          "Inter", "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-main:       #f3f4f6;  /* Soft grey bg */
+  --bg-section:    #ffffff;
+  --bg-card:       #f9fafb; 
+  --bg-card-hover: #f3f4f6;
+
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-med:    rgba(0, 0, 0, 0.12);
+
+  --text-1:        #111827; 
+  --text-2:        #4b5563; 
+  --text-3:        #9ca3af; 
+
+  --accent:        #2563eb; /* Strong Blue */
+  --accent-hover:  #1d4ed8;
+  --accent-mute:   rgba(37, 99, 235, 0.1);
+
+  --accent-alt:    #7c3aed; /* Vibrant Purple instead of unreadable lime */
+  --accent-alt-mute: rgba(124, 58, 237, 0.15);
+
+  --danger:        #dc2626;
+  --danger-mute:   rgba(220, 38, 38, 0.15);
+  --success:       #059669;
+  --success-mute:  rgba(5, 150, 105, 0.15);
+
+  --slider-track:  #e5e7eb;
+  --slider-fill:   var(--accent-alt);
+  --thumb-bg:      #ffffff;
+  --thumb-border:  var(--accent-alt);
+
+  --button-glow-bg: linear-gradient(135deg, #2563eb, #7c3aed, #2563eb);
+
+  --shadow-sm:     0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:     0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-accent: none;
+}
